@@ -1,63 +1,34 @@
-# ============================================
-# AeroLex — .gitignore
-# ============================================
+# Private notes - never commit
+CLAUDE.md
+INTERVIEW_NOTES.md
+AeroLex complete chat.docx
+*.docx
 
-# Virtual Environment — kabhi push mat karna
-aerolex/
-venv/
-env/
-.venv/
-
-# Environment Variables — API keys hote hai yahan, NEVER push
+# Secrets
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 
-# Python compiled files
+# Python
 __pycache__/
 *.py[cod]
-*$py.class
-*.pyo
-*.pyd
-
-# Distribution / packaging
-dist/
-build/
 *.egg-info/
-*.egg
-
-# Logs — generated hote rahe, zaroorat nahi push karne ki
-*.log
-logs/
-
-# MLflow artifacts and runs
-mlruns/
-mlartifacts/
-
-# Database files (SQLite)
-*.db
-*.sqlite
-*.sqlite3
-
-# OS generated files
-.DS_Store           # Mac
-Thumbs.db           # Windows
-desktop.ini
-
-# VS Code settings (optional — tumhari choice)
-.vscode/
-
-# Jupyter Notebooks checkpoints
-.ipynb_checkpoints/
-
-# Downloaded data files (will be re-downloaded)
-data/raw/
-data/downloads/
-
-# Docker volumes
-docker_data/
-
-# Testing artifacts
+.venv/
 .pytest_cache/
+.ruff_cache/
 .coverage
 htmlcov/
+
+# Local data and run output (evals/datasets is committed on purpose)
+data/
+logs/
+mlruns/
+mlartifacts/
+mlflow.db
+evals/results/
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
