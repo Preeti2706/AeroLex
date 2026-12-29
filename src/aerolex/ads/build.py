@@ -17,6 +17,7 @@ from xml.etree import ElementTree
 
 from pydantic import BaseModel, ConfigDict, computed_field
 
+from aerolex.ads.corrections import CORRECTIONS, check_sources, correct_number
 from aerolex.ads.download import KNOWN_GAPS, TEXT_FOLDER, load_wanted, text_path
 from aerolex.ads.listing import OUTPUT_FOLDER, write_safely
 from aerolex.ads.parse import ParsedAd, UnparsedAdError, parse_ad
@@ -84,8 +85,12 @@ def build_record(path: Path) -> AdRecord:
     else:
         if ad.irregular_letters:
             problems.append("paragraph letters are skipped or repeated")
-        if not _header_confirms(ad.ad_number, header):
+        ad, note = correct_number(ad, CORRECTIONS)
+        if note:
+            problems.append(note)
+        elif not _header_confirms(ad.ad_number, header):
             problems.append(f"title says AD {ad.ad_number}, but the header says {header}")
+
     return AdRecord(
         document_number=path.stem,
         header=header,
@@ -115,6 +120,7 @@ def flag_shared_numbers(records: list[AdRecord]) -> list[AdRecord]:
 
 def main() -> None:
     """Build all records, save them and report every kind of problem."""
+    check_sources(CORRECTIONS, TEXT_FOLDER)
     wanted = load_wanted(max(OUTPUT_FOLDER.glob("listing_*")))
     paths = [
         text_path(document, TEXT_FOLDER)
