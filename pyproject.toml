@@ -9,6 +9,7 @@ description = "Aviation regulatory RAG assistant with evaluation built in"
 requires-python = ">=3.13"
 # Each phase adds the packages it uses, so this list always matches the code.
 dependencies = [
+    "httpx>=0.28",
     "pydantic>=2.7",
     "pydantic-settings>=2.3",
 ]
