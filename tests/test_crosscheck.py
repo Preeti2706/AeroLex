@@ -35,7 +35,11 @@ def check(
         raw={},
     )
     registered = RegistryAircraft(
-        tail_number="DEMO-001", serial_number=registry_serial, model=registry_model, engine=None
+        tail_number="DEMO-001",
+        serial_number=registry_serial,
+        model=registry_model,
+        engine=None,
+        airworthiness_date=None,
     )
     label = {"provenance": "synthetic", "source": "test", "as_of": date(2026, 12, 29)}
     return check_aircraft(

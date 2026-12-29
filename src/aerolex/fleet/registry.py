@@ -27,7 +27,7 @@ SOURCE = "FAA Aircraft Registry"
 
 
 class RegistryAircraft(BaseModel):
-    """One aircraft as the FAA registered it. None means the code was not found."""
+    """One aircraft as the FAA registered it. None means the registry has no value."""
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 
@@ -35,6 +35,8 @@ class RegistryAircraft(BaseModel):
     serial_number: str = Field(min_length=1)
     model: str | None
     engine: str | None
+    # The FAA calls this "Date of Airworthiness". It may not be the original certificate.
+    airworthiness_date: date | None
 
 
 def _read_rows(archive: ZipFile, name: str) -> Iterator[dict[str, str]]:
@@ -63,11 +65,13 @@ def load_registry(path: Path, tail_numbers: set[str]) -> dict[str, Sourced[Regis
             tail_number = "N" + row["N-NUMBER"].strip()
             if tail_number not in tail_numbers:
                 continue
+            airworthy_on = row["AIR WORTH DATE"].strip()
             aircraft = RegistryAircraft(
                 tail_number=tail_number,
                 serial_number=row["SERIAL NUMBER"].strip(),
                 model=models.get(row["MFR MDL CODE"].strip()),
                 engine=engines.get(row["ENG MFR MDL"].strip()),
+                airworthiness_date=date.fromisoformat(airworthy_on) if airworthy_on else None,
             )
             found[tail_number] = Sourced[RegistryAircraft](
                 value=aircraft, provenance=Provenance.PUBLIC, source=SOURCE, as_of=as_of
