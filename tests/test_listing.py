@@ -107,4 +107,3 @@ def test_saved_file_can_be_read_back(fetch: Callable[..., Listing], tmp_path: Pa
 
     assert Listing.model_validate_json(path.read_text(encoding="utf-8")) == result
     assert list(path.parent.iterdir()) == [path]
-    

@@ -33,4 +33,3 @@ def test_unlisted_name_is_unknown(name: str) -> None:
 @pytest.mark.parametrize("dash", ["\u2010", "\u2011", "\u2013"])
 def test_other_dashes_are_read_as_a_hyphen(dash: str) -> None:
     assert resolve_model(f"737{dash}8").model == "737-8"
-    

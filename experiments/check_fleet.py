@@ -19,4 +19,3 @@ for item in checked:
     if item.status is CheckStatus.CONFLICT:
         aircraft = item.reported.value
         print(f"  {aircraft.tail_number}  {aircraft.carrier_name}: {'; '.join(item.problems)}")
-        

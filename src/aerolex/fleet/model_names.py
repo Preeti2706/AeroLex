@@ -10,6 +10,7 @@ DOCS: https://docs.pydantic.dev/latest/concepts/models/
 """
 
 from pydantic import BaseModel, ConfigDict
+
 from aerolex.text import plain_dashes
 
 

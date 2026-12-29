@@ -111,4 +111,3 @@ def test_unusable_file_stops_the_load(tmp_path: Path, content: str) -> None:
 
     with pytest.raises(B43FormatError):
         load_b43(path)
-        

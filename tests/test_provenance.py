@@ -85,4 +85,3 @@ def test_weakest_label_wins(labels: list[str], expected: str) -> None:
 def test_no_inputs_is_an_error() -> None:
     with pytest.raises(ProvenanceError):
         weakest_provenance([])
-        

@@ -83,7 +83,9 @@ def test_refusal_by_the_server_stops_the_run(tmp_path: Path) -> None:
 def test_second_run_downloads_only_what_is_missing(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    save_list(tmp_path / "listing_2026-12-29", "rules_2026", make_document(), make_document("2026-2"))
+    save_list(
+        tmp_path / "listing_2026-12-29", "rules_2026", make_document(), make_document("2026-2")
+    )
     (tmp_path / "text").mkdir()
     (tmp_path / "text" / "2026-1.xml").write_text("saved earlier", encoding="utf-8")
     requested = []
@@ -97,4 +99,3 @@ def test_second_run_downloads_only_what_is_missing(
     download.main()
 
     assert [document.document_number for document in requested] == ["2026-2"]
-    

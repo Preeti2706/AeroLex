@@ -95,4 +95,3 @@ def test_aircraft_missing_from_registry_is_unchecked(tail: str | None) -> None:
 
     assert result.status is CheckStatus.UNCHECKED
     assert result.registered is None
-    
