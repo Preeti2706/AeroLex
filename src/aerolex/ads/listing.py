@@ -64,13 +64,15 @@ class Listing(BaseModel):
     documents: list[RuleDocument]
 
 
-def _get_json(client: httpx.Client, params: dict[str, Any]) -> dict[str, Any]:
-    """Request one page, waiting and retrying when the problem is temporary."""
+def get_with_retry(
+    client: httpx.Client, url: str, params: dict[str, Any] | None = None
+) -> httpx.Response:
+    """Request one address, waiting and retrying when the problem is temporary."""
     for attempt in range(1, MAX_ATTEMPTS + 1):
         try:
-            response = client.get(API_URL, params=params)
+            response = client.get(url, params=params)
             response.raise_for_status()
-            return response.json()
+            return response
         except httpx.HTTPStatusError as error:
             if error.response.status_code not in TEMPORARY_ERRORS or attempt == MAX_ATTEMPTS:
                 raise
@@ -93,7 +95,7 @@ def fetch_listing(client: httpx.Client, filters: dict[str, str]) -> Listing:
         "fields[]": list(RuleDocument.model_fields),
         "per_page": PAGE_SIZE,
     }
-    data = _get_json(client, params)
+    data = get_with_retry(client, API_URL, params).json()
     documents = [RuleDocument(**item) for item in data.get("results", [])]
 
     promised = data["count"]
@@ -103,12 +105,17 @@ def fetch_listing(client: httpx.Client, filters: dict[str, str]) -> Listing:
     return Listing(filters=filters, fetched_on=date.today(), documents=documents)
 
 
-def save_listing(listing: Listing, path: Path) -> None:
-    """Write the listing so that an interrupted run never leaves half a file."""
+def write_safely(path: Path, content: bytes) -> None:
+    """Write a file so that an interrupted run never leaves half of it."""
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(".tmp")
-    temporary.write_text(listing.model_dump_json(indent=2), encoding="utf-8")
+    temporary.write_bytes(content)
     temporary.replace(path)
+
+
+def save_listing(listing: Listing, path: Path) -> None:
+    """Save the listing as readable JSON."""
+    write_safely(path, listing.model_dump_json(indent=2).encode("utf-8"))
 
 
 def main() -> None:
@@ -133,4 +140,3 @@ def main() -> None:
 if __name__ == "__main__":
     logging.basicConfig(level=logging.WARNING)
     main()
-    

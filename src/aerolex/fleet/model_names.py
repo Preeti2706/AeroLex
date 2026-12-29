@@ -10,6 +10,7 @@ DOCS: https://docs.pydantic.dev/latest/concepts/models/
 """
 
 from pydantic import BaseModel, ConfigDict
+from aerolex.text import plain_dashes
 
 
 class ResolvedModel(BaseModel):
@@ -33,7 +34,7 @@ _DASHES = str.maketrans({"\u2010": "-", "\u2011": "-", "\u2013": "-"})
 
 def resolve_model(reported: str) -> ResolvedModel:
     """Return the AD model name for a reported name, or None if it is unknown."""
-    name = reported.translate(_DASHES).strip().upper()
+    name = plain_dashes(reported).strip().upper()
     if name in _SAME_NAME:
         return ResolvedModel(reported=reported, model=name)
     if name in _ASSUMED:
