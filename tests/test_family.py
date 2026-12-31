@@ -7,6 +7,7 @@ DOCS: https://docs.pytest.org/en/stable/how-to/parametrize.html
 """
 
 from datetime import date
+
 import pytest
 
 from aerolex.ads.family import Answer, FamilyDecision, decide_family
