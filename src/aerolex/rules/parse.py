@@ -24,6 +24,18 @@ from aerolex.rules.download import PARTS, RULES_FOLDER
 
 RULES_PATH = Path("data/processed/rules/rules.jsonl")
 
+# 91.401(b) sends airlines with their own maintenance program to Part 121. The rest of
+# Part 121 is about crews, routes and training, which AeroLex does not cover.
+CHOSEN = {
+    "121": (
+        *("121.361", "121.363", "121.365", "121.367", "121.368", "121.369"),
+        *("121.371", "121.373", "121.374", "121.375", "121.377", "121.378", "121.379"),
+        *("121.380", "121.380a"),  # Subpart L: maintenance
+        *("121.563", "121.628"),  # reporting faults, and flying with faulty equipment (MEL)
+        *("121.701", "121.703", "121.705", "121.707", "121.709"),  # logs, reports, release
+    )
+}
+
 ONES = ["", "i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix"]
 ROMAN = [tens + ones for tens in ("", "x", "xx", "xxx") for ones in ONES][1:]
 NUMBERS = [str(number) for number in range(1, 100)]
@@ -184,12 +196,22 @@ def parse_part(content: bytes, as_of: str) -> list[RuleSection]:
     return sections
 
 
+def choose(sections: list[RuleSection], part: str) -> list[RuleSection]:
+    """Keep the chosen sections of a part, or all if none were chosen."""
+    if part not in CHOSEN:
+        return sections
+    kept = [section for section in sections if section.section in CHOSEN[part]]
+    if missing := set(CHOSEN[part]) - {section.section for section in kept}:
+        raise LostTextError(f"Part {part} has no section {', '.join(sorted(missing))}")
+    return kept
+
+
 def main() -> None:
     """Parse the newest version of every part, save it and print a report."""
     folder = max(RULES_FOLDER.iterdir())
     sections = []
     for part in PARTS:
-        found = parse_part((folder / f"part-{part}.xml").read_bytes(), folder.name)
+        found = choose(parse_part((folder / f"part-{part}.xml").read_bytes(), folder.name), part)
         sections += found
         exact = Counter(section.exact_numbers for section in found if section.paragraphs)
         empty = sum(not section.paragraphs for section in found)

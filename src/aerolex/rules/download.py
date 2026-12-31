@@ -1,6 +1,6 @@
 """Download the regulation parts that AeroLex explains.
 
-WHAT: Saves 14 CFR Parts 39, 43 and 91 as XML, in a folder named after their date.
+WHAT: Saves 14 CFR Parts 39, 43, 91 and 121 as XML, in a folder named after their date.
 WHY:  Rules change. An answer must say which date its text is from, so versions are
       kept side by side and never overwritten.
 HOW:  Ask the eCFR for its newest complete date, then request each part for that date.
@@ -24,6 +24,7 @@ PARTS = {
     "39": "Airworthiness Directives",
     "43": "Maintenance, preventive maintenance, rebuilding, and alteration",
     "91": "General operating and flight rules",
+    "121": "Airline operations; only the maintenance sections are used",
 }
 
 

@@ -12,7 +12,7 @@ import httpx
 import pytest
 
 from aerolex.rules.download import WrongPartError, download_part, newest_date
-from aerolex.rules.parse import LostTextError, RuleSection, parse_part
+from aerolex.rules.parse import CHOSEN, LostTextError, RuleSection, choose, parse_part
 
 
 def parse_section(body: str, kind: str = "SECTION") -> RuleSection:
@@ -124,3 +124,13 @@ def test_wrong_part_is_not_saved(tmp_path: Path) -> None:
         download_part(serve(b'<DIV5 N="43" TYPE="PART"/>'), "39", "2026-12-28", tmp_path)
 
     assert list(tmp_path.iterdir()) == []
+
+
+def test_only_the_chosen_sections_of_part_121_are_kept() -> None:
+    example = parse_section("<P>Text.</P>")
+    wanted = [example.model_copy(update={"section": name}) for name in CHOSEN["121"]]
+    other = example.model_copy(update={"section": "121.1"})
+    assert choose([other, *wanted], "121") == wanted
+    assert choose([other], "91") == [other]
+    with pytest.raises(LostTextError, match="121.380"):
+        choose([item for item in wanted if item.section != "121.380"], "121")
