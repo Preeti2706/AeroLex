@@ -1,0 +1,41 @@
+id,verdict,comment,answered_at_utc
+G01,good,,2026-12-31T14:07:33Z
+G02,not right,"you did not ask about fleet type or mention what the current effective date of the AD is, and calculate if they are within 30 days period",2026-12-31T14:08:55Z
+G03,good,,2026-12-31T14:09:13Z
+G04,good,,2026-12-31T14:09:32Z
+G05,not right,provide a sample or example in the response,2026-12-31T14:10:09Z
+G06,not right,"again, mention if this is applicable to all fleet type",2026-12-31T14:10:46Z
+G07,good,what is the change?,2026-12-31T14:13:20Z
+G08,not right,is part number 73667 also a thermal pad? we need to mention the name along with part number,2026-12-31T14:14:10Z
+G09,good,,2026-12-31T14:15:36Z
+G10,not right,"again, is this applicable to all fleet types?",2026-12-31T14:16:07Z
+G11,good,,2026-12-31T14:16:25Z
+G12,good,,2026-12-31T14:16:58Z
+G13,good,,2026-12-31T14:17:07Z
+G14,good,,2026-12-31T14:17:18Z
+G15,good,,2026-12-31T14:17:46Z
+G16,good,,2026-12-31T14:17:50Z
+G17,good,,2026-12-31T14:18:03Z
+G18,good,,2026-12-31T14:18:09Z
+G19,good,should we identify fleet type of aircraft mentioned in the answer?,2026-12-31T14:18:53Z
+G20,good,"if we have flight data, can we not calculate the exact time here using chain of thought? ""At 16,074 flight hours at the latest:"" what does this mean?",2026-12-31T14:20:26Z
+G21,good,,2026-12-31T14:20:38Z
+G22,good,,2026-12-31T14:20:40Z
+G23,good,,2026-12-31T14:20:42Z
+G24,good,,2026-12-31T14:20:45Z
+G25,good,,2026-12-31T14:20:47Z
+G26,good,,2026-12-31T14:20:49Z
+G27,good,,2026-12-31T14:20:55Z
+G28,good,,2026-12-31T14:20:56Z
+G29,good,,2026-12-31T14:20:58Z
+G30,good,,2026-12-31T14:20:59Z
+G31,good,,2026-12-31T14:21:01Z
+G32,good,,2026-12-31T14:21:03Z
+G33,good,,2026-12-31T14:21:04Z
+G34,good,,2026-12-31T14:21:06Z
+G35,good,,2026-12-31T14:21:08Z
+G36,good,,2026-12-31T14:21:10Z
+G37,good,,2026-12-31T14:21:12Z
+G38,good,,2026-12-31T14:21:14Z
+G39,good,,2026-12-31T14:21:15Z
+G40,good,,2026-12-31T14:21:18Z
