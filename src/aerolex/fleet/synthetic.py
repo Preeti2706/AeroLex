@@ -23,7 +23,6 @@ from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date, timedelta
-from enum import StrEnum
 from pathlib import Path
 from random import Random
 from typing import Any
@@ -31,6 +30,7 @@ from typing import Any
 from pydantic import BaseModel, ConfigDict
 
 from aerolex.ads.listing import write_safely
+from aerolex.engine.outcomes import Applies, WorkState
 from aerolex.fleet.records import AdWork, AircraftRecord, Defect, Inspection, InstalledPart
 from aerolex.provenance import Provenance
 
@@ -70,24 +70,6 @@ SWITCHES = ("cabin altitude pressure switch 1", "cabin altitude pressure switch 
 HOUSINGS = ("engine 1 No. 3 bearing housing", "engine 2 No. 3 bearing housing")
 RUDDER_MESSAGE = "Boeing Multi Operator Message MOM-MOM-23-0993-01B"
 LISTED_LINES = (7668, 7678, 7915)  # AD 2023-05-06 paragraph (c)(2)
-
-
-class Applies(StrEnum):
-    """Does the AD apply to this aircraft?"""
-
-    YES = "applicable"
-    NO = "not applicable"
-    UNKNOWN = "unknown"
-
-
-class WorkState(StrEnum):
-    """Is the work of the AD done?"""
-
-    DONE = "done"
-    NOT_DUE = "not due yet"
-    OVERDUE = "overdue"  # the limit has passed and no accepted record shows the work
-    NOT_NEEDED = "not needed"
-    UNKNOWN = "unknown"
 
 
 class Answer(BaseModel):
@@ -463,8 +445,9 @@ def _switch_no_part_number(d: Draft) -> None:
     d.expect(
         PRESSURE_SWITCH,
         Applies.YES,
-        WorkState.UNKNOWN,
-        "part number of switch 1 missing and no test recorded",
+        WorkState.OVERDUE,
+        "switch 1 has no part number, but switch 2 needs the test and was never tested",
+        due_hours=TEST_INTERVAL,
     )
 
 

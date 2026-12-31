@@ -129,7 +129,7 @@ DEMO-022,2024-03-04,applicable,done,2024-03-13,,switch part number missing,False
 DEMO-022,2021-09-08,not applicable,not needed,,,switch part number missing,False,outside the dates or lines in (c)
 DEMO-022,2023-05-06,not applicable,not needed,,,switch part number missing,False,outside the dates or lines in (c)
 DEMO-022,2023-07-11,not applicable,not needed,,,switch part number missing,False,both engines have another part number
-DEMO-022,2022-24-09,applicable,unknown,,,switch part number missing,True,part number of switch 1 missing and no test recorded
+DEMO-022,2022-24-09,applicable,overdue,,2000,switch part number missing,True,"switch 1 has no part number, but switch 2 needs the test and was never tested"
 DEMO-022,2026-14-11,applicable,done,2026-08-15,,switch part number missing,False,all 737-8 family; done in time
 DEMO-023,2024-03-04,applicable,done,2024-03-13,,on both limits,False,covered by paragraph (c); done in time
 DEMO-023,2021-09-08,applicable,done,2021-04-30,,on both limits,True,last line number and last date are both included
