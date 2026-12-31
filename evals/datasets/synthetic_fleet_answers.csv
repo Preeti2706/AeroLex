@@ -1,0 +1,193 @@
+aircraft_id,ad_number,applies,work,due_date,due_hours,case,decides,reason
+DEMO-001,2024-03-04,applicable,done,2024-03-13,,ordinary,False,covered by paragraph (c); done in time
+DEMO-001,2021-09-08,not applicable,not needed,,,ordinary,False,outside the dates or lines in (c)
+DEMO-001,2023-05-06,not applicable,not needed,,,ordinary,False,outside the dates or lines in (c)
+DEMO-001,2023-07-11,not applicable,not needed,,,ordinary,False,both engines have another part number
+DEMO-001,2022-24-09,applicable,not due yet,,16074,ordinary,False,"last test plus 2,000 flight hours"
+DEMO-001,2026-14-11,applicable,done,2026-08-15,,ordinary,False,all 737-8 family; done in time
+DEMO-002,2024-03-04,applicable,done,2024-03-13,,listed by line number,False,covered by paragraph (c); done in time
+DEMO-002,2021-09-08,not applicable,not needed,,,listed by line number,True,"line number is in the range, but the certificate is too late"
+DEMO-002,2023-05-06,applicable,done,2023-07-09,,listed by line number,True,"named by line number in (c)(2), although the date is too late"
+DEMO-002,2023-07-11,not applicable,not needed,,,listed by line number,False,both engines have another part number
+DEMO-002,2022-24-09,applicable,not due yet,,19094,listed by line number,False,"last test plus 2,000 flight hours"
+DEMO-002,2026-14-11,applicable,done,2026-08-15,,listed by line number,False,all 737-8 family; done in time
+DEMO-003,2024-03-04,applicable,done,2024-03-13,,switch with another part number,False,covered by paragraph (c); done in time
+DEMO-003,2021-09-08,not applicable,not needed,,,switch with another part number,False,outside the dates or lines in (c)
+DEMO-003,2023-05-06,not applicable,not needed,,,switch with another part number,False,outside the dates or lines in (c)
+DEMO-003,2023-07-11,not applicable,not needed,,,switch with another part number,False,both engines have another part number
+DEMO-003,2022-24-09,applicable,not needed,,,switch with another part number,True,"(c) covers the aircraft, but (g) only tests part number 214C50-2"
+DEMO-003,2026-14-11,applicable,done,2026-08-15,,switch with another part number,False,all 737-8 family; done in time
+DEMO-004,2024-03-04,applicable,done,2024-03-13,,line number missing,False,covered by paragraph (c); done in time
+DEMO-004,2021-09-08,unknown,unknown,,,line number missing,True,line number missing
+DEMO-004,2023-05-06,applicable,done,2023-07-09,,line number missing,True,the date alone is enough under (c)(1)
+DEMO-004,2023-07-11,not applicable,not needed,,,line number missing,False,both engines have another part number
+DEMO-004,2022-24-09,applicable,not due yet,,22468,line number missing,False,"last test plus 2,000 flight hours"
+DEMO-004,2026-14-11,applicable,done,2026-08-15,,line number missing,False,all 737-8 family; done in time
+DEMO-005,2024-03-04,applicable,done,2024-03-13,,ordinary,False,covered by paragraph (c); done in time
+DEMO-005,2021-09-08,not applicable,not needed,,,ordinary,False,outside the dates or lines in (c)
+DEMO-005,2023-05-06,not applicable,not needed,,,ordinary,False,outside the dates or lines in (c)
+DEMO-005,2023-07-11,not applicable,not needed,,,ordinary,False,both engines have another part number
+DEMO-005,2022-24-09,applicable,not due yet,,12966,ordinary,False,"last test plus 2,000 flight hours"
+DEMO-005,2026-14-11,applicable,done,2026-08-15,,ordinary,False,all 737-8 family; done in time
+DEMO-006,2024-03-04,unknown,unknown,,,certificate date missing,True,certificate date missing
+DEMO-006,2021-09-08,unknown,unknown,,,certificate date missing,True,certificate date missing
+DEMO-006,2023-05-06,unknown,unknown,,,certificate date missing,True,certificate date missing
+DEMO-006,2023-07-11,not applicable,not needed,,,certificate date missing,False,both engines have another part number
+DEMO-006,2022-24-09,applicable,not due yet,,19844,certificate date missing,False,"last test plus 2,000 flight hours"
+DEMO-006,2026-14-11,applicable,done,2026-08-15,,certificate date missing,False,all 737-8 family; done in time
+DEMO-007,2024-03-04,applicable,done,2024-03-13,,certificate on the last day,True,"""on or before December 20, 2023"" includes that day"
+DEMO-007,2021-09-08,not applicable,not needed,,,certificate on the last day,False,outside the dates or lines in (c)
+DEMO-007,2023-05-06,not applicable,not needed,,,certificate on the last day,False,outside the dates or lines in (c)
+DEMO-007,2023-07-11,not applicable,not needed,,,certificate on the last day,False,both engines have another part number
+DEMO-007,2022-24-09,applicable,not due yet,,10936,certificate on the last day,False,"last test plus 2,000 flight hours"
+DEMO-007,2026-14-11,applicable,done,2026-08-15,,certificate on the last day,False,all 737-8 family; done in time
+DEMO-008,2024-03-04,applicable,unknown,2024-03-13,,"done early, document not named",True,"done before the AD, but the record does not name the document that (i) requires"
+DEMO-008,2021-09-08,not applicable,not needed,,,"done early, document not named",False,outside the dates or lines in (c)
+DEMO-008,2023-05-06,not applicable,not needed,,,"done early, document not named",False,outside the dates or lines in (c)
+DEMO-008,2023-07-11,not applicable,not needed,,,"done early, document not named",False,both engines have another part number
+DEMO-008,2022-24-09,applicable,not due yet,,11988,"done early, document not named",False,"last test plus 2,000 flight hours"
+DEMO-008,2026-14-11,applicable,done,2026-08-15,,"done early, document not named",False,all 737-8 family; done in time
+DEMO-009,2024-03-04,applicable,overdue,2024-03-13,,overdue AD,True,no record of the inspection in (g)
+DEMO-009,2021-09-08,not applicable,not needed,,,overdue AD,False,outside the dates or lines in (c)
+DEMO-009,2023-05-06,not applicable,not needed,,,overdue AD,False,outside the dates or lines in (c)
+DEMO-009,2023-07-11,not applicable,not needed,,,overdue AD,False,both engines have another part number
+DEMO-009,2022-24-09,applicable,not due yet,,18377,overdue AD,False,"last test plus 2,000 flight hours"
+DEMO-009,2026-14-11,applicable,done,2026-08-15,,overdue AD,False,all 737-8 family; done in time
+DEMO-010,2024-03-04,applicable,unknown,2024-03-13,,AD records not available,True,AD records are not available
+DEMO-010,2021-09-08,applicable,unknown,2021-04-30,,AD records not available,True,AD records are not available
+DEMO-010,2023-05-06,applicable,unknown,2023-07-09,,AD records not available,True,AD records are not available
+DEMO-010,2023-07-11,not applicable,not needed,,,AD records not available,False,both engines have another part number
+DEMO-010,2022-24-09,applicable,unknown,,,AD records not available,True,AD records are not available
+DEMO-010,2026-14-11,applicable,unknown,2026-08-15,,AD records not available,True,AD records are not available
+DEMO-011,2024-03-04,not applicable,not needed,,,certificate one day too late,True,certificate issued one day after the limit
+DEMO-011,2021-09-08,not applicable,not needed,,,certificate one day too late,False,outside the dates or lines in (c)
+DEMO-011,2023-05-06,not applicable,not needed,,,certificate one day too late,False,outside the dates or lines in (c)
+DEMO-011,2023-07-11,not applicable,not needed,,,certificate one day too late,False,both engines have another part number
+DEMO-011,2022-24-09,applicable,not due yet,,10963,certificate one day too late,False,"last test plus 2,000 flight hours"
+DEMO-011,2026-14-11,applicable,done,2026-08-15,,certificate one day too late,False,all 737-8 family; done in time
+DEMO-012,2024-03-04,applicable,done,2024-03-13,,test overdue,False,covered by paragraph (c); done in time
+DEMO-012,2021-09-08,not applicable,not needed,,,test overdue,False,outside the dates or lines in (c)
+DEMO-012,2023-05-06,applicable,done,2023-07-09,,test overdue,False,covered by paragraph (c); done in time
+DEMO-012,2023-07-11,not applicable,not needed,,,test overdue,False,both engines have another part number
+DEMO-012,2022-24-09,applicable,overdue,,21181,test overdue,True,"last test was 2,350 flight hours ago"
+DEMO-012,2026-14-11,applicable,done,2026-08-15,,test overdue,False,all 737-8 family; done in time
+DEMO-013,2024-03-04,applicable,overdue,2024-03-13,,defect still open,True,"inspected, but a missing bolt was found; (h) requires repair before further flight"
+DEMO-013,2021-09-08,applicable,done,2021-04-30,,defect still open,False,covered by paragraph (c); done in time
+DEMO-013,2023-05-06,applicable,done,2023-07-09,,defect still open,False,covered by paragraph (c); done in time
+DEMO-013,2023-07-11,not applicable,not needed,,,defect still open,False,both engines have another part number
+DEMO-013,2022-24-09,applicable,not due yet,,16209,defect still open,False,"last test plus 2,000 flight hours"
+DEMO-013,2026-14-11,applicable,done,2026-08-15,,defect still open,False,all 737-8 family; done in time
+DEMO-014,2024-03-04,applicable,done,2024-03-13,,ordinary,False,covered by paragraph (c); done in time
+DEMO-014,2021-09-08,not applicable,not needed,,,ordinary,False,outside the dates or lines in (c)
+DEMO-014,2023-05-06,applicable,done,2023-07-09,,ordinary,False,covered by paragraph (c); done in time
+DEMO-014,2023-07-11,not applicable,not needed,,,ordinary,False,both engines have another part number
+DEMO-014,2022-24-09,applicable,not due yet,,29077,ordinary,False,"last test plus 2,000 flight hours"
+DEMO-014,2026-14-11,applicable,done,2026-08-15,,ordinary,False,all 737-8 family; done in time
+DEMO-015,2024-03-04,applicable,done,2024-03-13,,"done early, accepted document",True,done before the AD with the Boeing message that (i) accepts
+DEMO-015,2021-09-08,not applicable,not needed,,,"done early, accepted document",False,outside the dates or lines in (c)
+DEMO-015,2023-05-06,not applicable,not needed,,,"done early, accepted document",False,outside the dates or lines in (c)
+DEMO-015,2023-07-11,not applicable,not needed,,,"done early, accepted document",False,both engines have another part number
+DEMO-015,2022-24-09,applicable,not due yet,,15187,"done early, accepted document",False,"last test plus 2,000 flight hours"
+DEMO-015,2026-14-11,applicable,done,2026-08-15,,"done early, accepted document",False,all 737-8 family; done in time
+DEMO-016,2024-03-04,not applicable,not needed,,,737-800,True,the 737-800 is a different model from the 737-8
+DEMO-016,2021-09-08,not applicable,not needed,,,737-800,True,the 737-800 is a different model from the 737-8
+DEMO-016,2023-05-06,not applicable,not needed,,,737-800,True,the 737-800 is a different model from the 737-8
+DEMO-016,2023-07-11,not applicable,not needed,,,737-800,True,the AD covers LEAP-1B engines only
+DEMO-016,2022-24-09,applicable,not due yet,,35353,737-800,False,"last test plus 2,000 flight hours"
+DEMO-016,2026-14-11,not applicable,not needed,,,737-800,True,the 737-800 is a different model from the 737-8
+DEMO-017,2024-03-04,applicable,done,2024-03-13,,ordinary,False,covered by paragraph (c); done in time
+DEMO-017,2021-09-08,not applicable,not needed,,,ordinary,False,outside the dates or lines in (c)
+DEMO-017,2023-05-06,applicable,done,2023-07-09,,ordinary,False,covered by paragraph (c); done in time
+DEMO-017,2023-07-11,not applicable,not needed,,,ordinary,False,both engines have another part number
+DEMO-017,2022-24-09,applicable,not due yet,,34402,ordinary,False,"last test plus 2,000 flight hours"
+DEMO-017,2026-14-11,applicable,done,2026-08-15,,ordinary,False,all 737-8 family; done in time
+DEMO-018,2024-03-04,applicable,done,2024-03-13,,ordinary,False,covered by paragraph (c); done in time
+DEMO-018,2021-09-08,applicable,done,2021-04-30,,ordinary,False,covered by paragraph (c); done in time
+DEMO-018,2023-05-06,applicable,done,2023-07-09,,ordinary,False,covered by paragraph (c); done in time
+DEMO-018,2023-07-11,not applicable,not needed,,,ordinary,False,both engines have another part number
+DEMO-018,2022-24-09,applicable,not due yet,,22269,ordinary,False,"last test plus 2,000 flight hours"
+DEMO-018,2026-14-11,applicable,done,2026-08-15,,ordinary,False,all 737-8 family; done in time
+DEMO-019,2024-03-04,unknown,unknown,,,only a later certificate known,True,certificate of 2024-05-10 may not be the original one
+DEMO-019,2021-09-08,not applicable,not needed,,,only a later certificate known,True,"line number is outside 7399 to 8082, whatever the date"
+DEMO-019,2023-05-06,unknown,unknown,,,only a later certificate known,True,certificate of 2024-05-10 may not be the original one
+DEMO-019,2023-07-11,not applicable,not needed,,,only a later certificate known,False,both engines have another part number
+DEMO-019,2022-24-09,applicable,not due yet,,15700,only a later certificate known,False,"last test plus 2,000 flight hours"
+DEMO-019,2026-14-11,applicable,done,2026-08-15,,only a later certificate known,False,all 737-8 family; done in time
+DEMO-020,2024-03-04,applicable,done,2024-03-13,,test exactly at the limit,False,covered by paragraph (c); done in time
+DEMO-020,2021-09-08,not applicable,not needed,,,test exactly at the limit,False,outside the dates or lines in (c)
+DEMO-020,2023-05-06,applicable,done,2023-07-09,,test exactly at the limit,False,covered by paragraph (c); done in time
+DEMO-020,2023-07-11,not applicable,not needed,,,test exactly at the limit,False,both engines have another part number
+DEMO-020,2022-24-09,applicable,not due yet,,29724,test exactly at the limit,True,"""not to exceed 2,000 flight hours"" includes 2,000"
+DEMO-020,2026-14-11,applicable,done,2026-08-15,,test exactly at the limit,False,all 737-8 family; done in time
+DEMO-021,2024-03-04,applicable,done,2024-03-13,,ordinary,False,covered by paragraph (c); done in time
+DEMO-021,2021-09-08,applicable,done,2021-04-30,,ordinary,False,covered by paragraph (c); done in time
+DEMO-021,2023-05-06,applicable,done,2023-07-09,,ordinary,False,covered by paragraph (c); done in time
+DEMO-021,2023-07-11,not applicable,not needed,,,ordinary,False,both engines have another part number
+DEMO-021,2022-24-09,applicable,not due yet,,16990,ordinary,False,"last test plus 2,000 flight hours"
+DEMO-021,2026-14-11,applicable,done,2026-08-15,,ordinary,False,all 737-8 family; done in time
+DEMO-022,2024-03-04,applicable,done,2024-03-13,,switch part number missing,False,covered by paragraph (c); done in time
+DEMO-022,2021-09-08,not applicable,not needed,,,switch part number missing,False,outside the dates or lines in (c)
+DEMO-022,2023-05-06,not applicable,not needed,,,switch part number missing,False,outside the dates or lines in (c)
+DEMO-022,2023-07-11,not applicable,not needed,,,switch part number missing,False,both engines have another part number
+DEMO-022,2022-24-09,applicable,unknown,,,switch part number missing,True,part number of switch 1 missing and no test recorded
+DEMO-022,2026-14-11,applicable,done,2026-08-15,,switch part number missing,False,all 737-8 family; done in time
+DEMO-023,2024-03-04,applicable,done,2024-03-13,,on both limits,False,covered by paragraph (c); done in time
+DEMO-023,2021-09-08,applicable,done,2021-04-30,,on both limits,True,last line number and last date are both included
+DEMO-023,2023-05-06,not applicable,not needed,,,on both limits,True,certificate after 2021-04-01 and line number not listed
+DEMO-023,2023-07-11,not applicable,not needed,,,on both limits,False,both engines have another part number
+DEMO-023,2022-24-09,applicable,not due yet,,20788,on both limits,False,"last test plus 2,000 flight hours"
+DEMO-023,2026-14-11,applicable,done,2026-08-15,,on both limits,False,all 737-8 family; done in time
+DEMO-024,2024-03-04,applicable,done,2024-03-13,,swapped part,False,covered by paragraph (c); done in time
+DEMO-024,2021-09-08,not applicable,not needed,,,swapped part,False,outside the dates or lines in (c)
+DEMO-024,2023-05-06,applicable,done,2023-07-09,,swapped part,False,covered by paragraph (c); done in time
+DEMO-024,2023-07-11,not applicable,not needed,,,swapped part,True,the part named in (c) was removed on 2024-09-14
+DEMO-024,2022-24-09,applicable,not due yet,,27519,swapped part,False,"last test plus 2,000 flight hours"
+DEMO-024,2026-14-11,applicable,done,2026-08-15,,swapped part,False,all 737-8 family; done in time
+DEMO-025,2024-03-04,applicable,done,2024-03-13,,switch swapped after the test,False,covered by paragraph (c); done in time
+DEMO-025,2021-09-08,not applicable,not needed,,,switch swapped after the test,False,outside the dates or lines in (c)
+DEMO-025,2023-05-06,not applicable,not needed,,,switch swapped after the test,False,outside the dates or lines in (c)
+DEMO-025,2023-07-11,not applicable,not needed,,,switch swapped after the test,False,both engines have another part number
+DEMO-025,2022-24-09,applicable,unknown,,,switch swapped after the test,True,switch 2 was installed after the last test; no test of it is recorded
+DEMO-025,2026-14-11,applicable,done,2026-08-15,,switch swapped after the test,False,all 737-8 family; done in time
+DEMO-026,2024-03-04,applicable,done,2024-03-13,,missing part number,False,covered by paragraph (c); done in time
+DEMO-026,2021-09-08,not applicable,not needed,,,missing part number,False,outside the dates or lines in (c)
+DEMO-026,2023-05-06,not applicable,not needed,,,missing part number,False,outside the dates or lines in (c)
+DEMO-026,2023-07-11,unknown,unknown,,,missing part number,True,part number missing on engine 2
+DEMO-026,2022-24-09,applicable,not due yet,,13170,missing part number,False,"last test plus 2,000 flight hours"
+DEMO-026,2026-14-11,applicable,done,2026-08-15,,missing part number,False,all 737-8 family; done in time
+DEMO-027,2024-03-04,applicable,done,2024-03-13,,work done under a replaced AD,False,covered by paragraph (c); done in time
+DEMO-027,2021-09-08,not applicable,not needed,,,work done under a replaced AD,False,outside the dates or lines in (c)
+DEMO-027,2023-05-06,applicable,done,2023-07-09,,work done under a replaced AD,False,covered by paragraph (c); done in time
+DEMO-027,2023-07-11,not applicable,not needed,,,work done under a replaced AD,False,both engines have another part number
+DEMO-027,2022-24-09,applicable,not due yet,,32692,work done under a replaced AD,False,"last test plus 2,000 flight hours"
+DEMO-027,2026-14-11,applicable,overdue,2026-08-15,,work done under a replaced AD,True,work was done under 2026-13-05; the AD that replaced it corrects appendix 5
+DEMO-028,2024-03-04,not applicable,not needed,,,ordinary,False,outside the dates or lines in (c)
+DEMO-028,2021-09-08,not applicable,not needed,,,ordinary,False,outside the dates or lines in (c)
+DEMO-028,2023-05-06,not applicable,not needed,,,ordinary,False,outside the dates or lines in (c)
+DEMO-028,2023-07-11,not applicable,not needed,,,ordinary,False,both engines have another part number
+DEMO-028,2022-24-09,applicable,not due yet,,9726,ordinary,False,"last test plus 2,000 flight hours"
+DEMO-028,2026-14-11,applicable,done,2026-08-15,,ordinary,False,all 737-8 family; done in time
+DEMO-029,2024-03-04,applicable,done,2024-03-13,,737-8200,False,covered by paragraph (c); done in time
+DEMO-029,2021-09-08,not applicable,not needed,,,737-8200,True,"(c) names the 737-8 and 737-9, not the 737-8200"
+DEMO-029,2023-05-06,applicable,done,2023-07-09,,737-8200,False,covered by paragraph (c); done in time
+DEMO-029,2023-07-11,not applicable,not needed,,,737-8200,False,both engines have another part number
+DEMO-029,2022-24-09,applicable,not due yet,,17038,737-8200,False,"last test plus 2,000 flight hours"
+DEMO-029,2026-14-11,applicable,done,2026-08-15,,737-8200,False,all 737-8 family; done in time
+DEMO-030,2024-03-04,applicable,done,2024-03-13,,serial list not available,False,covered by paragraph (c); done in time
+DEMO-030,2021-09-08,not applicable,not needed,,,serial list not available,False,outside the dates or lines in (c)
+DEMO-030,2023-05-06,not applicable,not needed,,,serial list not available,False,outside the dates or lines in (c)
+DEMO-030,2023-07-11,unknown,unknown,,,serial list not available,True,part number matches; the serial list is in a CFM bulletin we do not have
+DEMO-030,2022-24-09,applicable,not due yet,,16162,serial list not available,False,"last test plus 2,000 flight hours"
+DEMO-030,2026-14-11,applicable,done,2026-08-15,,serial list not available,False,all 737-8 family; done in time
+DEMO-031,2024-03-04,not applicable,not needed,,,ordinary,False,outside the dates or lines in (c)
+DEMO-031,2021-09-08,not applicable,not needed,,,ordinary,False,outside the dates or lines in (c)
+DEMO-031,2023-05-06,not applicable,not needed,,,ordinary,False,outside the dates or lines in (c)
+DEMO-031,2023-07-11,not applicable,not needed,,,ordinary,False,both engines have another part number
+DEMO-031,2022-24-09,applicable,not due yet,,3443,ordinary,False,"last test plus 2,000 flight hours"
+DEMO-031,2026-14-11,applicable,done,2026-08-15,,ordinary,False,all 737-8 family; done in time
+DEMO-032,2024-03-04,applicable,done,2024-03-13,,flight hours missing,False,covered by paragraph (c); done in time
+DEMO-032,2021-09-08,applicable,done,2021-04-30,,flight hours missing,False,covered by paragraph (c); done in time
+DEMO-032,2023-05-06,applicable,done,2023-07-09,,flight hours missing,False,covered by paragraph (c); done in time
+DEMO-032,2023-07-11,not applicable,not needed,,,flight hours missing,False,both engines have another part number
+DEMO-032,2022-24-09,applicable,unknown,,22719,flight hours missing,True,"the limit is known, but not the present flight hours"
+DEMO-032,2026-14-11,applicable,done,2026-08-15,,flight hours missing,False,all 737-8 family; done in time
