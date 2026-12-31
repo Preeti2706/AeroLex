@@ -6,6 +6,7 @@ HOW:  Put one applicability sentence in a small AD and check the answer.
 DOCS: https://docs.pytest.org/en/stable/how-to/parametrize.html
 """
 
+from datetime import date
 import pytest
 
 from aerolex.ads.family import Answer, FamilyDecision, decide_family
@@ -24,7 +25,8 @@ def decide(applicability: str, other_text: str = "None.") -> FamilyDecision:
                 AdParagraph(letter="c", heading="Applicability", blocks=(applicability,)),
             ),
             irregular_letters=False,
-        )
+        ),
+        published=date(2011, 12, 30),
     )
 
 
@@ -76,8 +78,15 @@ def test_unclear_cases_go_to_a_person(text: str, reason: str) -> None:
     assert reason in decision.reason
 
 
-def test_ad_that_was_not_parsed_goes_to_a_person() -> None:
-    assert decide_family(None).answer is Answer.REVIEW
+@pytest.mark.parametrize(
+    ("published", "expected"),
+    [
+        (date(2011, 12, 31), Answer.NOT_COVERED),
+        (date(2012, 1, 1), Answer.REVIEW),
+    ],
+)
+def test_ad_that_was_not_parsed_is_never_a_no(published: date, expected: Answer) -> None:
+    assert decide_family(None, published).answer is expected
 
 
 def test_only_the_applicability_paragraph_decides() -> None:
