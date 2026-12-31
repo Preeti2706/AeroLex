@@ -5,7 +5,8 @@ WHY:  Choose models by results on our questions, not by their reputation or pric
 HOW:  "Both" joins two rankings with reciprocal rank fusion. A reranker reads the
       question together with the best 20 passages. Reranker answers are saved, so a second
       run costs nothing. Choose on dev. A test run needs the name of the one chosen method,
-      so that the test questions cannot influence the choice.
+      so that the test questions cannot influence the choice. Every method becomes one
+      MLflow run; dev and test are kept apart.
 MATH: fusion score = sum over rankings of 1 / (60 + rank)
 DOCS: https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf
 
@@ -25,12 +26,14 @@ from compare_search import QUESTIONS_PATH, ranking
 from score_review import wilson_interval
 
 from aerolex.config import get_settings
+from aerolex.evaluation.tracking import Tracker, fingerprint
 from aerolex.search.keywords import KeywordIndex
 from aerolex.search.local import LOCAL_MODELS, LOCAL_RERANKER, LocalEmbedder, LocalReranker
-from aerolex.search.passages import load_passages
+from aerolex.search.passages import PASSAGES_PATH, load_passages
 from aerolex.search.search import index_text
 from aerolex.search.vectors import MissingVectorError, VectorStore, question_vectors, vector_text
 from aerolex.search.voyage import Voyage, open_voyage
+from aerolex.spending import PRICES
 
 LOCAL = tuple(LOCAL_MODELS)
 QWEN = "Qwen/Qwen3-Embedding-0.6B"  # its vectors come from embed_qwen.py
@@ -96,6 +99,7 @@ def main() -> None:
     methods: dict[str, list[Scores]] = {"words": words}
 
     settings = get_settings()
+    tracker = Tracker(settings.tracking_database)
     with open_voyage(settings) as voyage:
         ledger = voyage.ledger
         before = ledger.total()
@@ -153,6 +157,31 @@ def main() -> None:
             f" ({low:.0%}-{high:.0%})  MRR {mrr:.2f}  against words: +{fixed} -{broken}"
             f"  not in 5: {' '.join(late)}"
         )
+        parts = name.split(" ")
+        tracker.record(
+            f"search {split}",
+            name,
+            params={
+                "way": parts[0],
+                "embedding_model": parts[1] if len(parts) > 1 else "none",
+                "reranker": parts[3] if len(parts) > 3 else "none",
+                "usd_per_million_tokens": PRICES.get(parts[1], (0.0,))[0] if len(parts) > 1 else 0,
+                "questions_file": QUESTIONS_PATH.name,
+                "questions_fingerprint": fingerprint(QUESTIONS_PATH),
+                "questions": total,
+                "passages_fingerprint": fingerprint(PASSAGES_PATH),
+                "passages": len(passages),
+            },
+            metrics={
+                **{f"hit_at_{k}": count / total for k, count in hits.items()},
+                "hit_at_5_low": low,
+                "hit_at_5_high": high,
+                "mrr_at_10": mrr,
+            },
+            # 999 means that no right answer was found.
+            details={"ranks": {row["id"]: r for row, r in zip(rows, ranks, strict=True)}},
+        )
+    print(f"Saved in {settings.tracking_database}")
     print(f"Cost of this run: ${ledger.total() - before:.4f}")
 
 

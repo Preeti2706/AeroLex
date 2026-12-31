@@ -52,7 +52,9 @@ class Settings(BaseSettings):
     # Not "aerolex_voyage": v1 data must never mix with v2 data.
     qdrant_collection: str = "aerolex_v2"
 
-    mlflow_tracking_uri: str = "http://localhost:5000"
+    # Records of experiments (MLflow). A file, so saving never depends on a server.
+    tracking_database: Path = PROJECT_ROOT / "data" / "mlflow.db"
+
     app_env: Literal["development", "staging", "production"] = "development"
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
 

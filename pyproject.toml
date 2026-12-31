@@ -18,6 +18,8 @@ dependencies = [
 [project.optional-dependencies]
 # Models that run on this computer. Not needed when only Voyage is used.
 local = ["fastembed>=0.10"]
+# Records of experiments. The API does not need it.
+tracking = ["mlflow>=3.19"]
 dev = ["pytest>=8", "ruff>=0.6"]
 
 [tool.setuptools.packages.find]
