@@ -25,6 +25,7 @@ HEADING = re.compile(r"\(([a-z]{1,2})\) ?(.*)")
 AD_NUMBER = re.compile(r"(?:AD )?(\d{2,4}-\d{2}-\d{2})(?: ?(R\d))?\b")
 MAX_HEADING_LENGTH = 100
 TEXT_TAGS = {"P", "FP", "HD", "LI", "TTITLE", "TDESC", "TNOTE"}  # LI: list item, T...: table text
+FIGURE_NOTE = "[Figure not included: "  # marks the place of a picture we cannot read
 
 
 class UnparsedAdError(ValueError):
@@ -40,6 +41,11 @@ class AdParagraph(BaseModel):
     heading: str
     blocks: tuple[str, ...]
 
+    @property
+    def figure_count(self) -> int:
+        """Return how many pictures this paragraph has that we cannot read."""
+        return sum(block.startswith(FIGURE_NOTE) for block in self.blocks)
+
 
 class ParsedAd(BaseModel):
     """One AD split into paragraphs."""
@@ -51,6 +57,21 @@ class ParsedAd(BaseModel):
     title_line: str
     paragraphs: tuple[AdParagraph, ...]
     irregular_letters: bool  # the source skips or repeats a letter, so check citations
+
+    def figure_warning(self) -> str | None:
+        """Return a warning that names every paragraph with unread pictures, or None."""
+        found = [
+            f"({paragraph.letter}): {paragraph.figure_count}"
+            for paragraph in self.paragraphs
+            if paragraph.figure_count
+        ]
+        if not found:
+            return None
+        return (
+            f"AD {self.ad_number} contains figures that AeroLex cannot read. "
+            f"Figures per paragraph: {', '.join(found)}. "
+            "They may contain required instructions, so open the official document."
+        )
 
 
 def _clean(element: Element) -> str:
@@ -65,8 +86,8 @@ def _blocks(element: Element) -> Iterator[tuple[str, str]]:
             yield child.tag, _clean(child)
         elif child.tag in {"BOXHD", "ROW"}:  # column headings and rows of a table
             yield "ROW", " | ".join(_clean(cell) for cell in child)
-        elif child.tag == "GPH":
-            yield "GPH", f"[Figure not included: {_clean(child)}]"
+        elif child.tag in {"GPH", "MATH"}:  # pictures, sometimes stored as a formula
+            yield "GPH", f"{FIGURE_NOTE}{_clean(child)}]"
         elif child.tag == "SIG":
             yield "SIG", ""
         else:

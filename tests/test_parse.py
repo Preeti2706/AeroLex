@@ -98,6 +98,24 @@ def test_tables_lists_and_figures_are_not_lost() -> None:
     )
 
 
+def test_figure_warning_names_every_paragraph_with_figures() -> None:
+    figure = "<GPH><GID>ER01</GID></GPH>"
+    formula = "<MATH><MID>ER02</MID></MATH>"
+    body = BASIC + f"<HD>(d) Compliance</HD><P>See figure 1.</P>{figure}{formula}"
+
+    ad = parse(body + f"<HD>(e) Actions</HD>{figure}")
+
+    assert [paragraph.figure_count for paragraph in ad.paragraphs] == [0, 0, 0, 2, 1]
+    warning = ad.figure_warning()
+    assert warning is not None
+    assert "AD 2026-01-02" in warning
+    assert "(d): 2, (e): 1." in warning
+
+
+def test_ad_without_figures_has_no_warning() -> None:
+    assert parse(BASIC + "<HD>(d) Actions</HD><P>See Figure 1.</P>").figure_warning() is None
+
+
 @pytest.mark.parametrize(
     ("body", "title", "reason"),
     [
