@@ -14,17 +14,41 @@ D12,dev,keywords,cabin altitude warning switch test,2022-24-09
 D13,dev,plain,GPS position is lost or wrong,2025-02-07;2020-08-02;2021-08-07
 D14,dev,plain,engine shut down in flight because a bearing failed,2020-06-01;2022-17-02
 D15,dev,plain,life vest packed wrongly under the seat,2019-21-09;2023-12-25
-D16,dev,rule,can I fly with broken equipment,91.213
+D16,dev,rule,can I fly with broken equipment,91.213;121.628
 D17,dev,rule,who decides if the aircraft is safe to fly,91.7;91.3
 D18,dev,rule,what happens if I do not follow an AD,39.7;39.9
 D19,dev,rule,ferry flight to a repair station while an AD is still open,39.23;39.25
-D20,dev,rule,how long must maintenance records be kept,91.417
+D20,dev,rule,how long must maintenance records be kept,91.417;121.380
 D21,dev,number,AD 2026-04-05,2026-14-11
 D22,dev,number,91.409,91.409
 D23,dev,keywords,thrust reverser sensor,2019-18-03
 D24,dev,plain,spoiler moved without a command,2024-23-11
 D25,dev,number,part number 2542M54G01,2023-07-11
 D26,dev,number,service bulletin 737-27A1311,2019-14-12
+D27,dev,plain,smoke hood caught fire when it was used,2017-18-12
+D28,dev,plain,pilot seat slides backwards during takeoff,2023-14-10;2025-12-02
+D29,dev,plain,aircraft reports the wrong position to air traffic control,2017-11-11;2017-22-14
+D30,dev,plain,collision warning system gives false alarms,2021-08-15;2021-05-17
+D31,dev,plain,wrong speed shown to the pilots,2018-03-04
+D32,dev,plain,distress beacon battery caught fire,2014-17-02
+D33,dev,plain,magnetic compass data in the navigation computer is out of date,2021-07-06
+D34,dev,plain,panel on top of the engine was sanded down too much,2020-11-12
+D35,dev,plain,flight attendant seat may come loose from the floor track,2026-10-05
+D36,dev,plain,hand held fire extinguisher may not work,2021-22-07;2022-01-03
+D37,dev,plain,crew oxygen bottle leaks,2024-19-15
+D38,dev,plain,screens in the cockpit go blank and restart,2020-16-08;2019-01-02
+D39,dev,plain,engine parts made from bad metal,2022-11-02;2025-14-08;2025-04-12
+D40,dev,rule,how much spare fuel do I need at night,91.151
+D41,dev,rule,when must I wear a seat belt,91.107
+D42,dev,rule,can passengers use their phones on board,91.21
+D43,dev,rule,how long after drinking may I fly,91.17
+D44,dev,rule,do I need a transponder,91.215
+D45,dev,rule,who has to sign for maintenance work,43.9;43.5;43.7;121.709;121.379;121.378
+D46,dev,rule,how low may an aircraft fly over a city,91.119
+D47,dev,rule,must the seller hand over the maintenance records when an aircraft is sold,91.419;121.380a
+D48,dev,rule,does an AD still count if the aircraft was modified,39.15
+D49,dev,rule,the manufacturer's bulletin and the AD say different things,39.27
+D50,dev,plain,bad electrical grounding of panels in the cockpit,2021-09-08;2024-06-03
 T01,test,keywords,cracked door stop fitting,2021-01-04
 T02,test,keywords,slat track hydrogen embrittlement,2019-14-12
 T03,test,plain,a fairing panel fell off during flight,2020-03-10
@@ -36,10 +60,23 @@ T08,test,keywords,standby power grounding single failure,2024-06-03;2024-19-06;2
 T09,test,plain,fuel shutoff valve fails without any warning,2018-20-13
 T10,test,keywords,ballscrew corrosion horizontal stabilizer,2011-27-03
 T11,test,rule,how often is an annual inspection needed,91.409
-T12,test,rule,what must be written in the logbook after maintenance,43.9;43.11
+T12,test,rule,what must be written in the logbook after maintenance,43.9;43.11;121.709;121.701
 T13,test,rule,can I use another method instead of what the AD says,39.19
 T14,test,rule,altimeter test every two years,91.411
 T15,test,number,2021-14-20,2022-24-09
 T16,test,number,214C50-2,2022-24-09
 T17,test,plain,engine cowl door opens suddenly and can injure a mechanic,2021-13-18
-T18,test,rule,who can approve an aircraft for return to service after repair,43.7;43.5;91.407
+T18,test,rule,who can approve an aircraft for return to service after repair,43.7;43.5;91.407;121.709;121.379
+T19,test,plain,smoke in the cockpit,2022-15-08
+T20,test,plain,life jacket does not inflate,2019-15-10
+T21,test,plain,seat belt buckle is cracked,2024-26-02;2025-16-09;2020-09-02
+T22,test,plain,drive shaft to the engine gearbox breaks and the engine stops,2022-17-02
+T23,test,plain,bolts inside the fuel tank were sealed badly,2022-16-09
+T24,test,plain,smoke detector does not work,2017-19-05
+T25,test,plain,navigation software calculates a wrong turn,2020-10-05;2023-21-05
+T26,test,rule,at what height do pilots need oxygen,91.211
+T27,test,rule,which lights must be on at night,91.209
+T28,test,rule,what must I check before a flight,91.103
+T29,test,rule,how fast may I fly close to the ground,91.117
+T30,test,rule,what is an airworthiness directive,39.3
+T31,test,plain,ice protection makes the front of the engine too hot,2023-15-05;2023-06-10

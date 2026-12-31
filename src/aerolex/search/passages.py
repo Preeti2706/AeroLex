@@ -11,9 +11,10 @@ DOCS: https://www.anthropic.com/engineering/contextual-retrieval
 """
 
 import logging
+import re
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping
-from datetime import date
+from datetime import date, datetime
 from enum import StrEnum
 from pathlib import Path
 
@@ -46,6 +47,9 @@ ROUTINE = (
 )
 
 
+EFFECTIVE = re.compile(r"\beffective ([A-Z][a-z]+ \d{1,2}, \d{4})")
+
+
 class SourceKind(StrEnum):
     """What kind of document a passage comes from."""
 
@@ -71,8 +75,9 @@ class Passage(BaseModel):
     text: str = Field(min_length=1)
     about: str  # what the whole document is about; helps the search, never quoted
     url: str
-    as_of: str
+    as_of: str  # the day an AD was published, or the date of the rule text
     # Only for ADs:
+    effective: date | None = None  # deadlines of an AD count from this day
     document_number: str | None = None
     family: Answer | None = None
     state: State | None = None
@@ -102,11 +107,21 @@ def _first_text(record: AdRecord, *headings: str) -> str:
     )
 
 
+def effective_date(record: AdRecord) -> date | None:
+    """Return the day the AD took effect, or None if the text does not say it clearly.
+
+    The first date is the one for all persons; a second belongs to an earlier emergency AD.
+    """
+    match = EFFECTIVE.search(_first_text(record, "effective date"))
+    return datetime.strptime(match[1], "%B %d, %Y").date() if match else None
+
+
 def ad_passages(record: AdRecord, family: Answer, state: AdState, published: date) -> list[Passage]:
     """Return the passages of one AD, without its routine paragraphs."""
     if record.ad is None:
         return []
     subject = _first_text(record, "subject")
+    effective = effective_date(record)
     about = f"{subject} {_first_text(record, 'unsafe condition', 'reason')}"
     passages = []
     for order, paragraph in enumerate(record.ad.paragraphs):
@@ -130,6 +145,7 @@ def ad_passages(record: AdRecord, family: Answer, state: AdState, published: dat
                     about=about,
                     url=f"https://www.federalregister.gov/d/{record.document_number}",
                     as_of=published.isoformat(),
+                    effective=effective,
                     document_number=record.document_number,
                     family=family,
                     state=state.state,

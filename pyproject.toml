@@ -10,11 +10,14 @@ requires-python = ">=3.13"
 # Each phase adds the packages it uses, so this list always matches the code.
 dependencies = [
     "httpx>=0.28",
+    "numpy>=2.1",
     "pydantic>=2.7",
     "pydantic-settings>=2.3",
 ]
 
 [project.optional-dependencies]
+# Models that run on this computer. Not needed when only Voyage is used.
+local = ["fastembed>=0.10"]
 dev = ["pytest>=8", "ruff>=0.6"]
 
 [tool.setuptools.packages.find]

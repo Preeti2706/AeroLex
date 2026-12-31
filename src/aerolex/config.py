@@ -36,8 +36,16 @@ class Settings(BaseSettings):
     generator_model: str = "claude-sonnet-5-6"
     classifier_model: str = "claude-haiku-5-5"
     judge_model: str = "claude-opus-5-6"
-    embedding_model: str = "voyage-3-large"
-    reranker_model: str = "rerank-2"
+    embedding_model: str = "voyage-4"
+    reranker_model: str = "rerank-3"
+
+    # Paid calls stop when this much has been spent in total.
+    spending_limit_usd: float = Field(default=10.0, gt=0)
+
+    # Voyage allows this much without a payment method. With one, set them in .env to
+    # 2000000 and 1000 (still below its limits of 2M to 16M tokens and 2,000 calls).
+    voyage_tokens_per_minute: int = Field(default=10_000, gt=0)
+    voyage_calls_per_minute: int = Field(default=3, gt=0)
 
     qdrant_host: str = "localhost"
     qdrant_port: int = 6333
